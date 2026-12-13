@@ -70,8 +70,8 @@ def main_table():
             "Base",
             "Skew",
             "Direct",
-            "TBFU",
-            "Prefix",
+            "TBFU MiB",
+            "Prefix MiB",
             r"\(\Delta\) MiB",
             r"95\% interval",
             r"Saved \%",
@@ -102,7 +102,7 @@ def main_table():
             "P90 ms",
             "P95 ms",
             "Setup s",
-            "Service s",
+            "8 requests s",
             "Total s",
             "Server MiB",
         )
@@ -129,24 +129,24 @@ def main_table():
             n(q.mean_end_server_MiB, 1),
         )
     return t + end(
-        r"Base and Skew give mean retained accuracy in percent for the reference and label-skewed partitions in Section~\ref{subsubsec:data}. Direct counts releases without client contact. Traffic includes initial training, preparation, live rounds and all requests in mebibytes. Differences subtract prefix replay from TBFU. Intervals use ten paired seed means. All accuracy differences are zero. P50, P90 and P95 are pooled request percentiles. Service sums the eight requests. Total includes training and preparation. Server storage refers to the last release."
+        r"Base and Skew give mean retained accuracy in percent under the two partitions in Section~\ref{subsubsec:data}. Both methods agree on accuracy. Direct counts releases without client contact. Traffic includes training, preparation and all eight requests. Differences use TBFU minus prefix replay with intervals over ten paired seed means. Panel B gives pooled request percentiles, mean sequence times including training in Total, and final logical server storage."
     )
 
 
 def peers():
     x = ev("T3_selected").set_index(["stage", "branch", "arm"])
-    t = begin("Comparisons within matched training histories", "peers") + block("lrrrrrrrrr")
+    t = begin("Removal under different training and access rules", "peers") + block("lrrrrrrrrr")
     t += cell(
         "Method",
         r"\(r\le1\)",
         r"Mean \(r\)",
         "Acc.",
         r"\(\Delta\)Acc.",
-        "Flips",
+        r"Flips \%",
         "Visits",
         "Request",
         "Total",
-        "ms",
+        "P50 ms",
     )
     aliases = {
         "SIFU_default": "SIFU",
@@ -206,7 +206,7 @@ def peers():
                 n(q.p50_ms, 2),
             )
     return t + end(
-        r"Within each block we weight tasks equally. The second column counts outputs within tolerance. Accuracy and disagreement use percent. Accuracy changes use percentage points relative to replay. Visits count mean client contacts during removal, including predeparture access in E. Request and total traffic use MiB. Total includes setup and, in A, all eight requests. Times give median removal computation on resident inputs and exclude generator training. SIFU uses the prespecified task depths. The independent draw in C supplies a distributional comparison. Its prediction differences use the coupled run."
+        r"Each block weights tasks equally. Counts use the replay tolerance. Accuracy uses percent and its change uses percentage points. Flips measure disagreement with replay. Visits include predeparture access in E. Traffic uses MiB and includes training and setup in Total, with eight withdrawals in A. Median request times exclude generator training. SIFU uses the primary recovery depths. In C, the first three methods share a redraw. The independent draw has a different target, so we compare predictions only."
     )
 
 
@@ -222,7 +222,7 @@ def components():
         "Setup KiB",
         "Total MiB",
         "Server MiB",
-        "ms",
+        "P50 ms",
     )
     t += mid + head(9, "A. Exact image service, 960 positions per method")
     z = ev("image_chains").set_index("method")
@@ -247,7 +247,7 @@ def components():
             [
                 ("Direct64", "Direct 64"),
                 ("Schur64", "Schur 64"),
-                ("Direct8", "Direct 8"),
+                ("Direct8", "Direct 8 with Offset8"),
                 ("Schur8", "Schur 8 with Offset8"),
                 ("Frozen", "Frozen map"),
                 ("FullResidual", "Full residual"),
@@ -304,7 +304,7 @@ def components():
                 n(q.p50_ms, 1),
             )
     return t + end(
-        r"Panel A uses ten seeds. Panels B through E measure unchecked outputs before recovery on five seeds. Flips denote mean disagreement. \(|\Delta L|\) averages absolute differences in mean prediction loss. Setup measures preparation traffic. Total and server columns refer to the last position. Times are median request times. A dash denotes an untimed comparison. Direct 64 uses raw statistics. Matched direct in A uses compression and integrity checks."
+        r"A uses ten seeds and exact reconstruction. B through E use five seeds and score candidates before recovery. Flips measure disagreement with replay. \(|\Delta L|\) averages absolute changes in mean prediction loss. Setup counts preparation traffic. Total and server storage refer to the last position. A dash marks an untimed variant. Direct 64 sends raw statistics. Matched direct uses the same compression options and checks as history prediction."
     )
 
 
@@ -317,12 +317,12 @@ def network():
         r"Mean \(r\)",
         r"Max \(r\)",
         "Acc.",
-        "Flips",
+        r"Flips \%",
         "Loss",
         "Visits",
         "Request",
         "Total",
-        "ms",
+        "P50 ms",
     )
     for title, items in [
         (
@@ -357,7 +357,7 @@ def network():
                 n(q.p50_ms, 0),
             )
     return t + end(
-        r"Each method processes 40 requests from ten histories. Fidelity and disagreement refer to replay under the corresponding training rule. Accuracy and disagreement use percent. Loss is cross-entropy. Visits count retained client rounds during removal. Request and total traffic use MiB. Total includes initial training. The final column reports median request time."
+        r"Each row covers 40 requests from ten histories. Counts and label disagreement use offline replay under the corresponding training rule. Only Lossless matched every model bit for bit. Accuracy and flips use percent. Loss is cross-entropy. Visits count retained client contacts. Traffic uses MiB. Total includes training. P50 gives median request time on resident inputs."
     )
 
 
