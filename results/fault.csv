@@ -1,0 +1,8 @@
+﻿method,status,n,wire,visits,median_ms,p95_ms,distance
+both_missing,full_recovery,160,73.584557819366,1183.7375,154.8751555,216.71624355,0
+corrupt_record,prefix_recovery,160,67.415334606171,1050.6625,146.871907,210.14314855,0
+lost_schedule,blocked,320,0,0,,,
+lost_schedule,open,160,0,0,0.0079355,0.01082115,
+missing_checkpoint,direct,120,0,0,157.690361,178.55018675,0
+missing_checkpoint,support_replay,40,1.4337804794312,1177.15,208.4557915,249.90516135,0
+missing_summary,prefix_recovery,160,67.415334606171,1050.6625,144.484647,207.72987835,0

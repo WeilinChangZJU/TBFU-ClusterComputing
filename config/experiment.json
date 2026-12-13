@@ -1,0 +1,502 @@
+{
+  "fixed": {
+    "absolute_decision_margin": 1e-12,
+    "alpha_continuation": 1,
+    "alpha_cosine": "0.5*(1+cos(pi*t/200)), t=0,...,199",
+    "baselines": {
+      "FATS_CU": {
+        "checks": [
+          "coupled_from_initialization",
+          "independent_fresh",
+          "same_suffix_TBFU_with_paid_missing_maps"
+        ],
+        "clients": 250,
+        "clients_per_round": 1,
+        "independent_of_history_ids": 16,
+        "keep_never_selected": true,
+        "rounds": 200,
+        "rows_adult_femnist": 96,
+        "rows_cifar": 160,
+        "seed_group": "primary",
+        "suffix": "from first hit inclusive, 249 retained clients"
+      },
+      "FedAU": {
+        "access": "auxiliary mislabeled heads",
+        "main_weight": 0.9,
+        "gamma": 0.5,
+        "aux_decay": 4e-05
+      },
+      "FedCARE": {
+        "access": "cooperative client and synthetic image generator",
+        "setting": "cooperative_single_image",
+        "forget_steps": 100,
+        "repair_steps": 100,
+        "generator_steps": 200,
+        "batch": 32,
+        "gamma": 0.01,
+        "epsilon": 1e-08,
+        "diversity": 0.5,
+        "width": 16,
+        "latent": 16
+      },
+      "FedEraser": {
+        "interval": 1,
+        "local_steps": 1,
+        "mode": "single",
+        "normalize": "per-client original update norm"
+      },
+      "FedOSD": {
+        "access": "departing and retained gradients",
+        "setting": "cooperative_single_image",
+        "forget_steps": 100,
+        "repair_steps": 100,
+        "decay": 0.999
+      },
+      "NoT": {
+        "negate": "nonintercept_weights",
+        "pair": "fine_tune",
+        "retained_rounds": 200
+      },
+      "SIFU": {
+        "aggregation": "plain_average",
+        "eps": 10,
+        "propagation_factor": 1,
+        "recovery_default": {
+          "Adult": 0,
+          "image": 100
+        },
+        "recovery_sweep": [
+          0,
+          5,
+          25,
+          50,
+          100
+        ],
+        "require_eta_times_smoothness_at_most": 2,
+        "rolling_between": 0,
+        "seed_group": "primary",
+        "sigma": {
+          "Adult": 0.01,
+          "image": 0.001
+        },
+        "zeta": 0.01
+      },
+      "selective_synaptic_dampening": {
+        "access": "endpoint diagonal empirical Fisher prepayment",
+        "dampening": 1,
+        "threshold": 10
+      }
+    },
+    "binary_control": {
+      "eta": 0.01,
+      "frozen_layout": true,
+      "g": 16,
+      "head": [
+        109,
+        2
+      ],
+      "loss": "one-hot half squared with non-intercept ridge",
+      "precision": "binary64",
+      "scope": "paired mechanism only; excluded from primary family",
+      "task": "Adult"
+    },
+    "cohort": 5,
+    "concentration": 0.3,
+    "continuation_envelope": "minimum of uncentered and recentered affine bounds with shared broadcast and per-visit uncertainty",
+    "continued_record": "Offset8",
+    "controls": [
+      "unchanged",
+      "fine_tune",
+      "first_order_response",
+      "full_replay",
+      "compatible_prefix_replay"
+    ],
+    "curvature_preconditioning": true,
+    "diagnostics": {
+      "absolute_tolerance": 0.05,
+      "boundary_cases": "isolated deterministic histories",
+      "weighted_norm": "secondary only"
+    },
+    "dtype": "float64",
+    "external_baselines": [
+      "SIFU",
+      "FATS-CU",
+      "FedEraser",
+      "FedAU",
+      "selective_synaptic_dampening",
+      "NoT",
+      "FedOSD",
+      "FedCARE"
+    ],
+    "extra_controls": "same average, FATS redrawn, auxiliary and cooperative comparisons use verified recovery, including charged missing-map visits",
+    "frame_header_bytes": 20,
+    "guard": "Exact binary64 response reconstruction on the three affine tasks after record checks. Paid support-aware prefix replay on logistic. Additional paired direct coder. If required records fail verification use dense independent prefix replay. Abort unexpected encoder/integrity or evaluator mismatch.",
+    "initial_rounds": 200,
+    "layouts": [
+      "random_or_uniform_writer",
+      "label_skew_or_weighted_writer"
+    ],
+    "local_step": "one_full_batch",
+    "logistic_bits": 8,
+    "logistic_codec": "signed_sqrt_with_delta_mod256_zlib6",
+    "logistic_locations": [
+      0,
+      0.5,
+      1
+    ],
+    "missing_recovery": "open_and_block_successors",
+    "paired_stats": {
+      "methods": [
+        "Direct64",
+        "Schur64",
+        "Direct8",
+        "Schur8"
+      ],
+      "policy": "candidate_only",
+      "seeds": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "task": "three affine tasks"
+    },
+    "precision_policy": "Only the diagnostic Schur and logistic paths use quantization. The primary response codec is lossless.",
+    "primary_scope": "exact_affine_or_support_replay",
+    "public_center": true,
+    "rank_relative_cutoff": 1e-10,
+    "recompute_error_ratio": "norm(candidate-replay)/(tau*norm(initial_endpoint))",
+    "relative_tolerance": 0.001,
+    "release_arms": [
+      "TBFU-Policy",
+      "TBFU-Envelope",
+      "TBFU-Candidate",
+      "DirectMatched (affine only)",
+      "Replay",
+      "PrefixReplay",
+      "Unchanged (untimed)"
+    ],
+    "ridge_images_excluding_bias": 0.0001,
+    "schur_bits": 8,
+    "secondary": {
+      "fault": [
+        "missing_summary",
+        "missing_checkpoint",
+        "both_missing",
+        "lost_schedule",
+        "corrupt_record"
+      ],
+      "fault_after_request_index": [
+        4,
+        8
+      ],
+      "locations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "offset": [
+        "frozen",
+        "offset8",
+        "full_residual",
+        "broadcast_and_response"
+      ],
+      "precision": [
+        6,
+        7,
+        8,
+        16,
+        64
+      ],
+      "rank_cutoff": [
+        1e-12,
+        1e-11,
+        1e-10,
+        1e-09,
+        1e-08
+      ],
+      "scale": {
+        "clients": [
+          100,
+          200,
+          400,
+          800
+        ],
+        "n_train": 40000,
+        "sample_rules": [
+          "5_clients",
+          "5_percent"
+        ],
+        "task": "CIFAR-10"
+      },
+      "step": [
+        "I",
+        "4I",
+        "P_scheduled",
+        "gI_same_schedule"
+      ],
+      "tau": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003,
+        0.01
+      ],
+      "training": [
+        "average",
+        "zero_fill_population",
+        "center_raw",
+        "center_public"
+      ]
+    },
+    "start": "zeros",
+    "tasks": [
+      {
+        "alpha": "one",
+        "clients": 100,
+        "eta": 0.03,
+        "features": "6 numeric standardized + 8 categorical one-hot + intercept",
+        "fit": 1627,
+        "g": 16,
+        "head": [
+          109,
+          1
+        ],
+        "loss": "logistic",
+        "rows": 256,
+        "task": "Adult",
+        "validation": 1627
+      },
+      {
+        "alpha": "cosine_initial_only",
+        "clients": 100,
+        "eta": 0.01,
+        "features": "ResNet18 IMAGENET1K_V1 pooled 512 standardized PCA128 + intercept",
+        "fit": 2500,
+        "g": 8,
+        "head": [
+          129,
+          10
+        ],
+        "loss": "half_squared",
+        "rows": 400,
+        "task": "CIFAR-10",
+        "validation": 2500
+      },
+      {
+        "alpha": "one",
+        "clients": 200,
+        "eta": 0.01,
+        "features": "standardized pixels PCA32 clipped norm 9.9 + intercept",
+        "fit": 18678,
+        "fit_writers": 100,
+        "g": 16,
+        "head": [
+          33,
+          62
+        ],
+        "loss": "half_squared",
+        "reserved_rows_per_writer": 16,
+        "rows": 96,
+        "task": "FEMNIST",
+        "validation": 8457,
+        "validation_writers": 50
+      },
+      {
+        "alpha": "cosine_initial_only",
+        "clients": 100,
+        "eta": 0.01,
+        "features": "ResNet18 IMAGENET1K_V1 pooled 512 standardized PCA128 times 0.8 + intercept",
+        "fit": 2500,
+        "g": 8,
+        "head": [
+          129,
+          100
+        ],
+        "loss": "half_squared",
+        "rows": 400,
+        "task": "CIFAR-100",
+        "validation": 2500
+      }
+    ],
+    "withdrawals": {
+      "allow_test_oracle": false,
+      "chains": 2,
+      "continuation_slots": "5 from initial contributors, unique then filter without refill",
+      "policy": [
+        "strict_prefix_with_exact_response_or_paid_recovery",
+        "independent_lossy_candidate",
+        "envelope_with_paid_fallback"
+      ],
+      "population": "actual contributors in 200 five-client rounds",
+      "requests_after_completed_rounds": [
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270
+      ],
+      "reset_before_zero_based_t": 240,
+      "single": 16,
+      "steps": 8
+    },
+    "zero_at_or_below": 1e-13,
+    "codec": {
+      "assumption": "same deterministic kernels and tensor shapes, finite outputs, honest clients and intact controls",
+      "column_limit": "d + 16",
+      "compression": "byte transpose zlib level 1 or raw, shortest",
+      "digest": "SHA-256",
+      "extra_header_and_digest": 35,
+      "frame_header_bytes": 20,
+      "history": "principal subblock prediction XOR plus residual bytes or direct words per client",
+      "pivot_bytes_per_rank": 4,
+      "pivot_relative_threshold": 1e-10,
+      "precision": "binary64"
+    },
+    "sparse": {
+      "comparison": "same support compression available to a prefix baseline; a paid exact recovery",
+      "contact": "one per actual retained visit",
+      "inactive": "one sign bit per omitted double in each direction",
+      "logistic_kernel": "contiguous batch by client per group",
+      "mask": "little bit order, per client"
+    }
+  },
+  "inference": {
+    "accuracy_margin_pp": 1.0,
+    "alpha": 0.05,
+    "endpoints": [
+      "cumulative_MiB_at_8",
+      "mean_retained_accuracy_pp_1_to_8"
+    ],
+    "failures": "all scheduled requests reported first",
+    "family_size": 8,
+    "interval": "paired descriptive 95% t",
+    "margin_role": "descriptive sensitivity criterion. lower paired interval above -1 pp. no additional confirmatory hypothesis",
+    "multiplicity": "Holm",
+    "pair": "release_minus_compatible_prefix_replay",
+    "secondary": "descriptive",
+    "test": "two sided exhaustive paired sign flips under sign symmetry",
+    "unit": "paired_training_seed",
+    "wall_clock": {
+      "device": "CUDA synchronized host perf_counter_ns",
+      "primary": false,
+      "quantiles": [
+        0.5,
+        0.9,
+        0.95
+      ],
+      "scope": "single-host simulation. no network emulation. service and method kernels separate",
+      "unit": "paired seed, raw quantiles descriptive"
+    }
+  },
+  "network": {
+    "adaptive_prepared": 11,
+    "all_predictors_lossless": 20,
+    "augmentation": false,
+    "batch": 32,
+    "block": 64,
+    "clients": 100,
+    "cohort": 20,
+    "cohort_threshold_delta": 0.75,
+    "comparisons": [
+      "adaptive",
+      "width6",
+      "width10",
+      "all4bit",
+      "lossless",
+      "matched_average",
+      "SIFU_single",
+      "FedEraser"
+    ],
+    "dtype": "float32",
+    "eta": 0.03,
+    "fit": 2500,
+    "gain": 2,
+    "header": 4,
+    "init": "Xavier uniform and zero bias",
+    "iterations": 5,
+    "layouts": 2,
+    "loss": "mean cross entropy",
+    "momentum": 0,
+    "nu": 0.2,
+    "params": 268650,
+    "predictor_bits": 16,
+    "replacement": true,
+    "requests_per_setting": 4,
+    "residual_bits": 4,
+    "rounds": 200,
+    "rows": 400,
+    "seed_group": "secondary",
+    "select_from_first_rounds": 20,
+    "sequence": false,
+    "sifu_public_grid": {
+      "eps": 10,
+      "factors": [
+        1,
+        1.01,
+        1.05
+      ],
+      "noise": [
+        0.0001,
+        0.001,
+        0.005,
+        0.01,
+        0.05
+      ],
+      "public_queries": 4,
+      "recovery": [
+        0,
+        50,
+        100,
+        200
+      ],
+      "rule": "accuracy >= reference minus 1 pp and CE <= 1.05 times reference. Minimize mean per-example maximum probability difference, then contacts, sigma and factor. No eligible setting is diagnostic only.",
+      "zeta": 0.01
+    },
+    "task": "CIFAR-10",
+    "tau": 0.001,
+    "validation": 2500,
+    "widths": [
+      6,
+      10
+    ],
+    "calibration_seed": 9850
+  },
+  "seeds": {
+    "exclude_ranges": [
+      [
+        9911,
+        9915
+      ],
+      [
+        9921,
+        9930
+      ]
+    ],
+    "primary": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010
+    ],
+    "secondary": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "smoke": 9911
+  }
+}

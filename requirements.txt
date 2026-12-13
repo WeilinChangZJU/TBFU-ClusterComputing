@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+matplotlib==3.9.4
+numpy==1.26.4
+pandas==2.2.3
+pillow==13.0.0
+scipy==1.14.1
+threadpoolctl==3.8.0
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128

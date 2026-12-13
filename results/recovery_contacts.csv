@@ -1,0 +1,17 @@
+task,method,contacts
+Adult,both_missing,1177.1500000000001
+Adult,corrupt_record,1042.8499999999999
+Adult,missing_checkpoint,1177.1500000000001
+Adult,missing_summary,1042.8499999999999
+CIFAR-10,both_missing,1171
+CIFAR-10,corrupt_record,1064.8
+CIFAR-10,missing_checkpoint,0
+CIFAR-10,missing_summary,1064.8
+CIFAR-100,both_missing,1175.2
+CIFAR-100,corrupt_record,1095.3
+CIFAR-100,missing_checkpoint,0
+CIFAR-100,missing_summary,1095.3
+FEMNIST,both_missing,1211.5999999999999
+FEMNIST,corrupt_record,999.70000000000005
+FEMNIST,missing_checkpoint,0
+FEMNIST,missing_summary,999.70000000000005
